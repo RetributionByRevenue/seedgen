@@ -1,0 +1,19 @@
+[package]
+name = "seedgen"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bip39 = "2"
+bip32 = { version = "0.5", features = ["secp256k1"] }
+sha3 = "0.10"
+qrcode = { version = "0.14", default-features = false }
+getrandom = "0.2"
+zeroize = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
+codegen-units = 1
