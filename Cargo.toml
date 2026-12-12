@@ -1,6 +1,6 @@
 [package]
 name = "seedgen"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 
 [dependencies]
@@ -10,6 +10,13 @@ sha3 = "0.10"
 qrcode = { version = "0.14", default-features = false }
 getrandom = "0.2"
 zeroize = "1"
+aes = "0.8"
+ctr = "0.9"
+blake2 = "0.10"
+pbkdf2 = "0.12"
+sha2 = "0.10"
+serde_json = "1"
+rpassword = "7"
 
 [profile.release]
 opt-level = "z"

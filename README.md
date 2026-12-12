@@ -7,14 +7,33 @@ drawn in the terminal.
 ## Usage
 
 ```
-seedgen [--words 12|15|18|21|24] [--no-qr]
+seedgen [--words 12|15|18|21|24] [--keystore FILE] [--no-qr]
+seedgen --open FILE [--no-qr]
 ```
 
 - `--words N` sets the length of the seed phrase (default 24).
+- `--keystore FILE` also saves the new phrase as a password-encrypted keystore
+  file.
+- `--open FILE` reads the phrase from an existing keystore file instead of
+  generating a new one.
 - `--no-qr` skips the QR code.
 
 Each run prints a new seed phrase, the derivation path, the address, the
 private key in hex, and a QR code of the private key.
+
+## Keystore files
+
+The keystore is the `xchain-keystore` format that THORSwap (SwapKit), Asgardex
+and other THORChain wallets export and import: a JSON file holding the seed
+phrase encrypted with AES-128-CTR, under a key stretched from your password
+with PBKDF2-HMAC-SHA256 (262,144 rounds), with a BLAKE2b-256 check value.
+
+The password is asked for on the terminal without echo. When standard input is
+not a terminal, it is read as one line from standard input instead. The file is
+created readable only by you, and an existing file is never overwritten.
+
+The keystore holds the whole seed phrase, so a wallet that imports it derives
+all of its chains from it, not only the Ethereum account shown here.
 
 ## Details
 
